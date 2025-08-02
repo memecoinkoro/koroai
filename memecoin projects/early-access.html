@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KORO AI - Early Access</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        .early-access-container {
+            position: relative;
+            z-index: 3;
+            min-height: 100vh;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .early-access-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .early-access-title {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #00ff00;
+            text-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+            margin-bottom: 15px;
+            letter-spacing: 0.2em;
+        }
+
+        .early-access-subtitle {
+            font-size: 1.3rem;
+            color: #ccc;
+            font-family: 'Arial', sans-serif;
+            margin-bottom: 30px;
+        }
+
+        .early-access-description {
+            font-size: 1.1rem;
+            color: #ccc;
+            font-family: 'Arial', sans-serif;
+            max-width: 600px;
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 50px;
+        }
+
+        .signup-form-container {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            border-radius: 12px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .signup-form-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 0, 0.05), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .signup-form-container:hover::before {
+            left: 100%;
+        }
+
+        .signup-form-container:hover {
+            border-color: rgba(0, 255, 0, 0.8);
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.2);
+        }
+
+        .form-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #00ff00;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+            letter-spacing: 0.1em;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #fff;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #00ff00;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+        }
+
+        .form-group input::placeholder {
+            color: #666;
+        }
+
+        .optional-text {
+            color: #666;
+            font-size: 0.8rem;
+            font-style: italic;
+            margin-top: 5px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            border: 2px solid #00ff00;
+            color: #00ff00;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+        }
+
+        .submit-btn:hover {
+            background: #00ff00;
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .benefits-section {
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .benefits-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #00ff00;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+            letter-spacing: 0.1em;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .benefit-card {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            border-radius: 8px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 0, 0.05), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .benefit-card:hover::before {
+            left: 100%;
+        }
+
+        .benefit-card:hover {
+            border-color: rgba(0, 255, 0, 0.8);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .benefit-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .benefit-description {
+            color: #ccc;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: transparent;
+            border: 2px solid #00ff00;
+            color: #00ff00;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            margin-top: 40px;
+        }
+
+        .back-btn:hover {
+            background: #00ff00;
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+        }
+
+        .success-message {
+            background: rgba(0, 255, 0, 0.1);
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-message h4 {
+            color: #00ff00;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .success-message p {
+            color: #ccc;
+            font-family: 'Arial', sans-serif;
+        }
+
+        @media (max-width: 768px) {
+            .early-access-title {
+                font-size: 2.5rem;
+            }
+            
+            .signup-form-container {
+                padding: 30px;
+            }
+            
+            .form-title {
+                font-size: 1.5rem;
+            }
+            
+            .benefits-title {
+                font-size: 1.8rem;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .early-access-title {
+                font-size: 2rem;
+            }
+            
+            .signup-form-container {
+                padding: 25px;
+            }
+            
+            .form-title {
+                font-size: 1.3rem;
+            }
+            
+            .benefits-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="matrix-background" id="matrixBackground"></div>
+    
+    <div class="early-access-container">
+        <div class="early-access-header">
+            <h1 class="early-access-title">EARLY ACCESS</h1>
+            <p class="early-access-subtitle">Be among the first to experience the future of AI execution</p>
+            <p class="early-access-description">
+                Join our exclusive early access program and get priority access to KORO AI's revolutionary 
+                execution layer for robotics and AI. Experience cutting-edge technology before anyone else.
+            </p>
+        </div>
+        
+        <div class="signup-form-container">
+            <h2 class="form-title">JOIN THE REVOLUTION</h2>
+            <form id="earlyAccessForm">
+                <div class="form-group">
+                    <label for="firstName">First Name *</label>
+                    <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" name="lastName" placeholder="Enter your last name (optional)">
+                    <div class="optional-text">Optional</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                </div>
+                
+                <button type="submit" class="submit-btn">GET EARLY ACCESS</button>
+            </form>
+            
+            <div class="success-message" id="successMessage">
+                <h4>🎉 Access Granted!</h4>
+                <p>Thank you for joining our early access program. We'll notify you as soon as your access is ready.</p>
+            </div>
+        </div>
+        
+        <div class="benefits-section">
+            <h2 class="benefits-title">EARLY ACCESS BENEFITS</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <span class="benefit-icon">🚀</span>
+                    <h3 class="benefit-title">Priority Access</h3>
+                    <p class="benefit-description">Be among the first to experience our cutting-edge AI execution platform with exclusive early access.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <span class="benefit-icon">💎</span>
+                    <h3 class="benefit-title">Exclusive Features</h3>
+                    <p class="benefit-description">Access to beta features and experimental capabilities not available to the general public.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <span class="benefit-icon">🎯</span>
+                    <h3 class="benefit-title">Direct Support</h3>
+                    <p class="benefit-description">Direct line to our development team for feedback, support, and feature requests.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <span class="benefit-icon">💰</span>
+                    <h3 class="benefit-title">Special Pricing</h3>
+                    <p class="benefit-description">Exclusive early access pricing and special discounts for founding members.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <span class="benefit-icon">🔬</span>
+                    <h3 class="benefit-title">Beta Testing</h3>
+                    <p class="benefit-description">Help shape the future of AI execution by testing new features and providing feedback.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <span class="benefit-icon">🏆</span>
+                    <h3 class="benefit-title">Founder Status</h3>
+                    <p class="benefit-description">Earn founder status with special recognition and exclusive community access.</p>
+                </div>
+            </div>
+        </div>
+        
+        <a href="index.html" class="back-btn">← BACK TO HOME</a>
+    </div>
+    
+    <script src="site.js"></script>
+    <script>
+        // Form submission handling
+        document.getElementById('earlyAccessForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            
+            // Simple validation
+            if (!firstName || !email) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.add('show');
+            
+            // Reset form
+            document.getElementById('earlyAccessForm').reset();
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+            
+            // In a real application, you would send this data to your server
+            console.log('Early Access Signup:', {
+                firstName,
+                lastName,
+                email,
+                timestamp: new Date().toISOString()
+            });
+        });
+    </script>
+</body>
+</html> 
